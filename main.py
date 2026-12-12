@@ -25,9 +25,13 @@ ENTRY = (
 
 
 def main() -> None:
+    os.umask(0o022)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    out_dir.chmod(0o755)
+    entry_file = out_dir / "entry.txt"
+    entry_file.write_text(ENTRY, encoding="utf-8")
+    entry_file.chmod(0o644)
 
 
 if __name__ == "__main__":
